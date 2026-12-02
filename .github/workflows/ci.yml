@@ -38,5 +38,11 @@ jobs:
       - name: Run unit tests
         run: pytest -v
 
+      - name: Run Build Verification Test
+        run: |
+          python app.py
+
       - name: Verify app starts
         run: timeout 10 python app.py || [ $? -eq 124 ]
+
+    
