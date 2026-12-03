@@ -13,34 +13,34 @@
              name: Python Test and Build
              runs-on: ubuntu-latest
 
-        steps:
+             steps:
       # 1. Get source code
-          - name: Checkout Code
-            uses: actions/checkout@v4
+              - name: Checkout Code
+                uses: actions/checkout@v4
 
       # 2. Install Python
-          - name: Setup Python
-            uses: actions/setup-python@v5
-            with:
-              python-version: "3.12"
+              - name: Setup Python
+                uses: actions/setup-python@v5
+                with:
+                  python-version: "3.12"
 
       # 3. Install dependencies
-          - name: Install Dependencies
-            run: |
-              python -m pip install --upgrade pip
-              pip install -r requirements.txt build setuptools
+              - name: Install Dependencies
+                run: |
+                  python -m pip install --upgrade pip
+                  pip install -r requirements.txt build setuptools
 
       # 4. Run unit tests
-          - name: Run Unit Tests
-            run: python -m pytest -v
+              - name: Run Unit Tests
+                run: python -m pytest -v
 
       # 5. Check Python syntax
-          - name: Python Syntax Check
-            run: python -m compileall -q app.py tests
+              - name: Python Syntax Check
+                run: python -m compileall -q app.py tests
 
       # 6. Build package and verify artifacts
-          - name: Build Application
-            run: |
-              python -m build
-              ls -la dist/
-              python -c "import pathlib; d = pathlib.Path('dist'); assert list(d.glob('*.whl')) and list(d.glob('*.tar.gz'))"
+              - name: Build Application
+                run: |
+                  python -m build
+                  ls -la dist/
+                  python -c "import pathlib; d = pathlib.Path('dist'); assert list(d.glob('*.whl')) and list(d.glob('*.tar.gz'))"
